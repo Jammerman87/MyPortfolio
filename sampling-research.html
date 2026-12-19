@@ -505,7 +505,7 @@ hypersphere.</figcaption>
 </figure>
 <p>The behavior of shape volume as a function of dimension is seen in
 Figure <a href="#fig:unisphere" data-reference-type="ref"
-data-reference="fig:unisphere">[fig:unisphere]</a>, displaying how
+data-reference="fig:unisphere">3</a>, displaying how
 volume initially increases, plateaus, then decreases again. In fact, as
 dimension increases even further, the analytical volume will continue to
 decrease. The relative error is shown in Figure <a
@@ -519,9 +519,7 @@ for a hypersphere. <span class="math display">\[\begin{equation}
     V_n(R) =
     \frac{\pi^{n/2}}{\Gamma\left(\frac{n}{2}+1\right)}
     R^n,
-\end{equation}\]</span> The denominator in <a href="#eq:spherevol"
-data-reference-type="ref"
-data-reference="eq:spherevol">[eq:spherevol]</a> is the Gamma function
+\end{equation}\]</span> The denominator in the equation below is the Gamma function
 and is used to define non-integer factorials so the volume of odd
 dimensions can be realized in the hypersphere case. The best way to
 describe it is through examples and recurrence. An initial value that
@@ -645,11 +643,7 @@ the origin increases. The corresponding importance sampling estimator is
 contribute according to the reciprocal of the Gaussian density at their
 locations, rather than contributing equally as they do under uniform
 sampling. This allows the volume estimate to account for the nonuniform
-distribution of the generated samples. Figures <a
-href="#fig:gauss_sphere_in_out" data-reference-type="ref"
-data-reference="fig:gauss_sphere_in_out">[fig:gauss_sphere_in_out]</a>
-and <a href="#fig:gauss_sphere_vol" data-reference-type="ref"
-data-reference="fig:gauss_sphere_vol">3</a> illustrate a single trial of
+distribution of the generated samples. The figures below illustrate a single trial of
 1-12 independent random variables sampled 500,000 times. Even with the
 high amount of samples, volume estimation in the higher dimensions are
 poor.</p>
@@ -677,15 +671,11 @@ geometry as <span class="math inline">\(N\)</span>-dimensional
 hyperspheres, making the Gaussian distribution particularly useful for
 studying sampling behavior as the dimensionality increases.</p>
 <p>One may wonder, “why not just increase the sample size and call it a
-day?" Figures <a href="#fig:gauss_imp_rel_err" data-reference-type="ref"
-data-reference="fig:gauss_imp_rel_err">[fig:gauss_imp_rel_err]</a> and
-<a href="#fig:gauss_imp_err_dim" data-reference-type="ref"
-data-reference="fig:gauss_imp_err_dim">4</a> investigate this question
+day?" The figures seen below investigate this question
 by comparing the relative error of Gaussian importance sampling across
 sample sizes ranging from 100 to 1,000,000 with 200 trials for each
 sample size. For clarity, some dimensions have been omitted from the
-plots. Figure <a href="#fig:gauss_imp_rel_err" data-reference-type="ref"
-data-reference="fig:gauss_imp_rel_err">[fig:gauss_imp_rel_err]</a> shows
+plots. The figure titled "Gaussian Importance Sampling: Relative Error" shows
 the relative error as a function of the number of Monte Carlo samples,
 with each curve representing a different dimension. The relative error
 is defined as <span class="math display">\[\begin{equation}
@@ -806,8 +796,7 @@ first absolute moment, the expected radius is infinite: <span
 class="math display">\[\begin{equation}
     \mathbb{E}[r]=\infty.
 \end{equation}\]</span></p>
-<p>Figure <a href="#fig:cauchy_sphere_radius" data-reference-type="ref"
-data-reference="fig:cauchy_sphere_radius">6</a> compares the mean and
+The figure labeled "Cauchy sampled spherical radius" compares the mean and
 median radius obtained from Cauchy samples. The mean and median have
 severe error between each other due to the increased outlier likelihood
 of the Cauchy distribution. Furthermore, the median radius increases as
@@ -821,9 +810,7 @@ class="math display">\[\begin{equation}
     P\left(\max_i |X_i|\leq a\right)
     =\left(\frac{2}{\pi}\tan^{-1}(a)\right)^n.
 \end{equation}\]</span> This expression shows that extreme coordinate
-values become increasingly likely as the dimension grows. Figure <a
-href="#fig:cauchy_sphere_in_out" data-reference-type="ref"
-data-reference="fig:cauchy_sphere_in_out">5</a> compares the number of
+values become increasingly likely as the dimension grows. The figure below compares the number of
 points inside and outside the hypersphere and illustrates the effect of
 quickly increasing the number of points outside the sphere with
 increasing dimension.</p>
@@ -1022,7 +1009,7 @@ quadratic equation <span class="math display">\[\begin{equation}
 <p>Et voila! As long as we can properly scale the original/target shape
 and tune the MCMC to stay less correlated, we can estimate parameters of
 the shape quite well. One caveat worth mentioning is that these two
-implementations <span class="math inline">\(\bold{use}\)</span> the same
+implementations use the same
 number of samples (100,000); however, a well tuned HAR MCMC requires
 burn-in and lag to work effectively, so it is throwing out many of the
 samples and will inherently take longer. For our scenario, a burn-in of
@@ -1078,9 +1065,7 @@ class="math display">\[\begin{equation}
     S_n = (2\pi)^n \prod_{i=1}^{n} r_i
 \end{equation}\]</span></p>
 <p>Below is the same scaling study with the Gaussian distribution.
-Immediately noticeable in Figure <a href="#fig:torus_volumedim"
-data-reference-type="ref"
-data-reference="fig:torus_volumedim">[fig:torus_volumedim]</a> is the
+Immediately noticeable in the volume and boundary measure figure is the
 order of magnitude elevation in volume of the hypertorus as compared to
 the hypersphere. This may seem to help us by allowing for more
 probability mass from our Gaussian distribution to fall inside the
@@ -1090,9 +1075,7 @@ class="math inline">\(\mathbb{R}^n\)</span>. In <span
 class="math inline">\(\mathbb{R}^3\)</span>, it’s easy to visualize that
 the bounding volume of the torus may not contain the origin. Thus,
 zero-mean distributions will have their highest probability density
-where there is no torus volume. This is reflected in Figure <a
-href="#fig:torus_volume" data-reference-type="ref"
-data-reference="fig:torus_volume">13</a> as we see the lower initial
+where there is no torus volume. This is reflected in the uniformly distributed hypertorus volume figure, as we see the lower initial
 fraction of points inside the torus. We can finally see the poor scaling
 of the Monte-Carlo volume estimation for the torus.</p>
 <figure id="fig:torus_volume" data-latex-placement="h!">
@@ -1116,11 +1099,7 @@ Monte-Carlo sampling.</figcaption>
 <figcaption>Relative error of n-dimensional hypertorus volume estimate
 with both the Uniform and the Gaussian distributions.</figcaption>
 </figure>
-<p>Comparison of Figures <a href="#fig:torus_volumedim"
-data-reference-type="ref"
-data-reference="fig:torus_volumedim">[fig:torus_volumedim]</a> and <a
-href="#fig:torus_uniform" data-reference-type="ref"
-data-reference="fig:torus_uniform">14</a> shows how the geometry of the
+<p>Comparison of the above figures show how the geometry of the
 torus provides a nuance of difficulty in our estimation. Both the
 Uniform and Gaussian distributions perform decently up to a dimension of
 roughly seven, and at dimension 8 the Uniform distribution becomes
