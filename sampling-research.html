@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jack D. Crespo, Ryan Lennon" />
+  <title>Ruminations on Statistical Sampling of Higher-Dimensional Shapes</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Ruminations on Statistical Sampling of
+Higher-Dimensional Shapes</h1>
+<p class="author">Jack D. Crespo<a href="#fn1" class="footnote-ref"
+id="fnref1" role="doc-noteref"><sup>1</sup></a>, Ryan Lennon<a
+href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a></p>
+</header>
+<h1 id="introduction">Introduction</h1>
+<p>Good morning, good afternoon, good evening, and for those of you
+reading about using statistical distributions to sample from various
+higher dimensional shapes at a particularly late hour, good morning. The
+goal of this blog post is to gain some intuition about how
+dimensionality affects our ability to use statistical distributions to
+estimate the volume of various higher dimensional shapes. For example,
+we will look across the hypersphere, hyperellipsoid, and hypertorus and
+see how our ability to statistically estimate the shape’s volume
+diminishes as we increase in dimension. We can think of each dimension
+as a new random variable in an estimation problem, so this study will
+hopefully provide some enlightenment on how distribution type can affect
+our estimation capabilities. This blog post will focus on estimations of
+the enclosing volume (and area in the 2D case) since these are motivated
+by methods of numerical integration and machine learning.</p>
+<h2
+id="sampling-a-unit-hypersphere-with-a-uniform-distribution">Sampling a
+Unit Hypersphere with a Uniform Distribution</h2>
+<p>This first example is going to establish the basic intuition,
+principles, and properties behind statistical distribution sampling
+which we are going to explore. Estimating the area of a circle with a
+uniform distribution is the simplest case to establish intuition behind
+our goal of understanding how to sample from higher dimensional shapes
+<span class="citation" data-cites="cornellhighd">(CS 2010)</span>.</p>
+<p>The process for sampling from a circle with a uniform distribution is
+quite simple as follows: 1) Generate the 2D Uniform Distribution (also
+called a Rectangular Distribution), 2) Compute the fraction of sampled
+points which lie inside the circle (called the acceptance ratio), and 3)
+Compute the product of the distribution area and this sampled fraction
+as our area estimate. Following the example of estimating the unit
+circle with a unit uniform distribution, we know the radius of the unit
+circle is <span class="math inline">\(R = 1\)</span>, and the side
+length of the uniform distribution is <span
+class="math inline">\(2R\)</span> to yield an area of <span
+class="math inline">\([-1,1]\times[-1,1] = 2 \times 2 = 4\)</span>. We
+know the area of the circle is <span class="math inline">\(\pi\)</span>,
+so our acceptance ratio should be close to the ratio of the unit
+circle’s area to the unit square area of <span
+class="math inline">\(\pi/4\)</span>. Figure <a
+href="#fig:uniform_circle" data-reference-type="ref"
+data-reference="fig:uniform_circle">1</a> shows us the result of this
+process. We can see that we get a pretty good estimate for the area of
+the unit circle - a percent error of less than 0.1% !</p>
+<figure id="fig:uniform_circle" data-latex-placement="htb">
+<img src="Figures/Uniform_Circle.png" style="width:70.0%" />
+<figcaption>Estimating the unit circle with a uniform
+distribution.</figcaption>
+</figure>
+<p>This is a relatively straightforward procedure, and as we increase
+the number of sampled points used, we will naturally get a better
+estimate of the area. However we will encounter one challenge consistent
+across many shapes as we elevate to higher dimensions: the unit
+hypercube (n-dimensional Uniform distribution) distributes its volume
+further out and away from the unit hypersphere as we increase dimension
+<span class="citation" data-cites="cornellhighd">(CS 2010)</span>
+causing fewer and fewer points to sample inside the hypersphere volume.
+This will quickly deteriorate the quality of our volume estimate. This
+scaling of volume and surface area is a characteristic of higher
+dimensions which is difficult for us to visualize and is left to the
+experts of 3Blue1Brown <span class="citation"
+data-cites="3b1b">(3Blue1Brown 2026)</span>. One might want to increase
+the number of points in the sample distribution, but in higher
+dimensions, the additional computational effort this adds with hurt us
+quicker than it will help.</p>
+<figure id="fig:unisphererelerror" data-latex-placement="h!">
+<div class="minipage">
+<img src="Figures/Uniform_Sphere_VolvDim.png" />
+</div>
+<div class="minipage">
+<img src="Figures/Uniform_Sphere_relerror.png" />
+</div>
+<figcaption>Relative error of estimating volume of unit
+hypersphere.</figcaption>
+</figure>
+<p>The behavior of shape volume as a function of dimension is seen in
+Figure <a href="#fig:unisphere" data-reference-type="ref"
+data-reference="fig:unisphere">[fig:unisphere]</a>, displaying how
+volume initially increases, plateaus, then decreases again. In fact, as
+dimension increases even further, the analytical volume will continue to
+decrease. The relative error is shown in Figure <a
+href="#fig:unisphererelerror" data-reference-type="ref"
+data-reference="fig:unisphererelerror">2</a>, illustrating the increase
+in our volume estimates error will continue with increasing
+dimension.</p>
+<p>The analytical plot is obtained with the following volume equation
+for a hypersphere. <span class="math display">\[\begin{equation}
+    \label{eq:spherevol}
+    V_n(R) =
+    \frac{\pi^{n/2}}{\Gamma\left(\frac{n}{2}+1\right)}
+    R^n,
+\end{equation}\]</span> The denominator in <a href="#eq:spherevol"
+data-reference-type="ref"
+data-reference="eq:spherevol">[eq:spherevol]</a> is the Gamma function
+and is used to define non-integer factorials so the volume of odd
+dimensions can be realized in the hypersphere case. The best way to
+describe it is through examples and recurrence. An initial value that
+can be computed using the integral of the Gamma function is <span
+class="math display">\[\begin{equation}
+    \boxed{
+        \Gamma\left(\frac{1}{2}\right)=\sqrt{\pi}
+    }
+\end{equation}\]</span> Then, using the Gamma function’s recurrence
+relationship, <span class="math display">\[\begin{equation}
+    \Gamma(z+1)=z\Gamma(z),
+\end{equation}\]</span> we can calculate other half-integer values:
+<span class="math display">\[\begin{align}
+    \Gamma\left(\frac{3}{2}\right)
+    &amp;=\frac{1}{2}\Gamma\left(\frac{1}{2}\right)
+    =\frac{\sqrt{\pi}}{2},\\[6pt]
+    \Gamma\left(\frac{5}{2}\right)
+    &amp;=\frac{3}{2}\Gamma\left(\frac{3}{2}\right)
+    =\frac{3\sqrt{\pi}}{4},\\[6pt]
+    \Gamma\left(\frac{7}{2}\right)
+    &amp;=\frac{5}{2}\Gamma\left(\frac{5}{2}\right)
+    =\frac{15\sqrt{\pi}}{8}.
+\end{align}\]</span></p>
+<p>The nature of this problem as it changes and scales with dimension,
+distribution type, and the reference shape/boundary is precisely what we
+will explore in this blog post. We will begin by examining how changing
+distribution type may aid in sampling our surface.</p>
+<h1
+id="sampling-a-unit-hypersphere-with-an-uncorrelated-gaussian-normal-distribution">Sampling
+a Unit Hypersphere with an Uncorrelated Gaussian (Normal)
+Distribution</h1>
+<p>We would like to investigate methods which may help curb the issue of
+volume distribution and dimensionality. We will ultimately do this by
+changing distribution type and motivating the use of importance
+sampling.</p>
+<p>The volume of a region <span
+class="math inline">\(A\subseteq\mathbb{R}^n\)</span> can be expressed
+as the integral of its indicator function over the entire space. Define
+the indicator function as <span class="math display">\[\begin{equation}
+    \mathbf{I}_A(\mathbf{x}) =
+    \begin{cases}
+        1, &amp; \mathbf{x}\in A, \\
+        0, &amp; \mathbf{x}\notin A.
+    \end{cases}
+\end{equation}\]</span> The volume of the region is then <span
+class="math display">\[\begin{equation}
+    V(A)=\int{\mathbb{R}^n} \ \mathbf{I}_A(\mathbf{x}),d\mathbf{x}.
+\end{equation}\]</span> This formulation provides a convenient way to
+estimate volume using random samples. In particular, for any probability
+density function <span class="math inline">\(f(\mathbf{x})\)</span> that
+is positive almost everywhere on A, the volume integral can be rewritten
+as <span class="math display">\[\begin{equation}
+    % \begin{aligned}
+    V(A) = \int{\mathbb{R}^n}
+\frac{\mathbf{I}_A(\mathbf{x})}{f(\mathbf{x})} f(\mathbf{x}),d\mathbf{x}
+\
+    = \ \mathbb{E}_f\left[
+    \frac{\mathbf{I}_A(\mathbf{X})}{f(\mathbf{X})}
+    \right]
+    % \end{aligned}
+\end{equation}\]</span> where <span class="math inline">\(\mathbf{X}\sim
+f(\mathbf{x})\)</span>, and the expectation is taken with respect to the
+selected probability density. This identity forms the basis of
+importance sampling: samples are generated according to a chosen
+probability distribution, and each sample is weighted by the reciprocal
+of its probability density to account for the nonuniform sampling.</p>
+<p>To establish a baseline for comparison, consider the standard Monte
+Carlo approach, in which samples are drawn uniformly from a bounded
+region containing the region of interest. For example, suppose A is a
+hypersphere of radius R centered at the origin and contained within an
+n-dimensional cube with side length <span
+class="math inline">\(2R\)</span>. The volume of this cube is <span
+class="math display">\[\begin{equation}
+V_{\mathrm{cube}}=(2R)^n.
+\end{equation}\]</span> Since the samples are uniformly distributed
+throughout the cube, the probability of a sample falling inside the
+hypersphere is equal to the ratio of the hypersphere’s volume to the
+cube’s volume: <span class="math display">\[\begin{equation}
+    P(\mathbf{X}\in A)
+    =\frac{V(A)}{V_{\mathrm{cube}}}.
+\end{equation}\]</span> Consequently, the volume can be estimated as
+<span class="math display">\[\begin{equation}
+    \widehat{V}_{\mathrm{MC}} =
+V_{\mathrm{cube}}\frac{N_{\mathrm{inside}}}{N}
+\end{equation}\]</span> where N is the total number of generated samples
+and <span class="math inline">\(N_{\mathrm{inside}}\)</span> is the
+number that fall inside the hypersphere. This is a special case of the
+indicator-function formulation, where the uniform probability density
+over the cube is <span
+class="math inline">\(f(\mathbf{x})=1/V_{\mathrm{cube}}\)</span>. This
+is also the formalization of the three step process described in the
+second section.</p>
+<p>Although uniform sampling provides a straightforward volume
+estimator, its efficiency can decrease as the dimension increases. In
+particular, the fraction of samples falling inside the hypersphere can
+become increasingly small, requiring more samples to obtain an accurate
+estimate. Importance sampling provides an alternative by allowing
+samples to be generated from distributions other than the uniform
+distribution, while accounting for the resulting change in sampling
+density through appropriate weighting.</p>
+<p>In this study, a Gaussian distribution is considered as an
+alternative sampling density. For an isotropic, zero-mean Gaussian
+distribution with independent coordinates and common standard deviation
+<span class="math inline">\(\sigma\)</span>, the joint probability
+density function is <span class="math display">\[\begin{equation}
+    f(\mathbf{x}) = \frac{1}{(2\pi\sigma^2)^{n/2}} \exp{\left(
+-\frac{|\mathbf{x}|^2}{2\sigma^2} \right)}
+\end{equation}\]</span> where <span
+class="math inline">\(\sigma\)</span> controls the spread of the samples
+about the origin. For a unit hypersphere, <span
+class="math inline">\(\sigma=1\)</span> is used as an initial sampling
+choice. Unlike uniform sampling, Gaussian samples are concentrated
+around the origin, with their density decreasing as the distance from
+the origin increases. The corresponding importance sampling estimator is
+<span class="math display">\[\begin{equation}
+    \widehat{V}_{\mathrm{G}} = \frac{1}{N}
+\sum_{j=1}^{N}  \frac{\mathbf{I}_A(\mathbf{X}_j)}{f(\mathbf{X}_j)} \ ,
+    \qquad
+    \mathbf{X}_j\sim f(\mathbf{x})
+\end{equation}\]</span> Thus, samples that fall inside the hypersphere
+contribute according to the reciprocal of the Gaussian density at their
+locations, rather than contributing equally as they do under uniform
+sampling. This allows the volume estimate to account for the nonuniform
+distribution of the generated samples. Figures <a
+href="#fig:gauss_sphere_in_out" data-reference-type="ref"
+data-reference="fig:gauss_sphere_in_out">[fig:gauss_sphere_in_out]</a>
+and <a href="#fig:gauss_sphere_vol" data-reference-type="ref"
+data-reference="fig:gauss_sphere_vol">3</a> illustrate a single trial of
+1-12 independent random variables sampled 500,000 times. Even with the
+high amount of samples, volume estimation in the higher dimensions are
+poor.</p>
+<figure id="fig:gauss_sphere_vol" data-latex-placement="h!">
+<div class="minipage">
+<img src="Figures/gauss_sphere_in_out.png" />
+</div>
+<div class="minipage">
+<img src="Figures/gauss_sphere_radius.png" />
+</div>
+<div class="minipage">
+<img src="Figures/gauss_sphere_vol.png" />
+</div>
+<figcaption>Gaussian spherical sampled volume.</figcaption>
+</figure>
+<p>The usefulness of Gaussian sampling can be understood through
+rotational symmetry and the geometry of its constant-density contours.
+In two dimensions, these contours are concentric circles centered at the
+origin, while in <span class="math inline">\(N\)</span> dimensions they
+generalize to concentric hyperspheres. As the number of independent
+Gaussian random variables increases, the distribution extends into
+higher-dimensional space while preserving this rotational symmetry.
+Consequently, its constant-density contours share the same spherical
+geometry as <span class="math inline">\(N\)</span>-dimensional
+hyperspheres, making the Gaussian distribution particularly useful for
+studying sampling behavior as the dimensionality increases.</p>
+<p>One may wonder, “why not just increase the sample size and call it a
+day?" Figures <a href="#fig:gauss_imp_rel_err" data-reference-type="ref"
+data-reference="fig:gauss_imp_rel_err">[fig:gauss_imp_rel_err]</a> and
+<a href="#fig:gauss_imp_err_dim" data-reference-type="ref"
+data-reference="fig:gauss_imp_err_dim">4</a> investigate this question
+by comparing the relative error of Gaussian importance sampling across
+sample sizes ranging from 100 to 1,000,000 with 200 trials for each
+sample size. For clarity, some dimensions have been omitted from the
+plots. Figure <a href="#fig:gauss_imp_rel_err" data-reference-type="ref"
+data-reference="fig:gauss_imp_rel_err">[fig:gauss_imp_rel_err]</a> shows
+the relative error as a function of the number of Monte Carlo samples,
+with each curve representing a different dimension. The relative error
+is defined as <span class="math display">\[\begin{equation}
+    \epsilon_{\mathrm{rel}} = \frac{\left|\overline{V}_{\mathrm{MC}} -
+V_{\mathrm{exact}}\right| }{ V_{\mathrm{exact}} }
+\end{equation}\]</span> where <span
+class="math inline">\(\overline{V}_{\mathrm{MC}}\)</span> denotes the
+mean estimated volume across the independent trials. Figure <a
+href="#fig:gauss_imp_err_dim" data-reference-type="ref"
+data-reference="fig:gauss_imp_err_dim">4</a> presents the same results
+from a different perspective, showing how the relative error varies with
+dimension for each sample size. As we can see from both, it takes an
+exponentially larger amount of samples to obtain a better estimate.
+Specifically, the statistical error decreases at a rate of <span
+class="math inline">\(\mathcal{O}\left(\frac{1}{\sqrt{N}}\right)\)</span>,
+which can be roughly observed in Figure <a href="#fig:gauss_imp_rel_err"
+data-reference-type="ref"
+data-reference="fig:gauss_imp_rel_err">[fig:gauss_imp_rel_err]</a>. Note
+that the lines between points are simply linear interpolation between
+trials to better display the scaling properties and are not to be
+confused with actual continuity between trials.</p>
+<figure id="fig:gauss_imp_err_dim" data-latex-placement="h!">
+<div class="minipage">
+<img src="Figures/gauss_imp_rel_err.png" />
+</div>
+<div class="minipage">
+<img src="Figures/guass_mc_varied.png" />
+</div>
+<figcaption>Relative error as dimension increases</figcaption>
+</figure>
+<p>It would be misleading to imply that this error could not be resolved
+in this instance. The general idea to resolve the error is that the
+squared radius of an isotropic Gaussian random vector follows a
+chi-square distribution. This gives an exact way to choose the Gaussian
+variance so that the same fraction of samples lies inside the unit ball,
+regardless of dimension.</p>
+<p>Suppose we have <span class="math inline">\(n\)</span> independent,
+identically distributed, zero-mean Gaussian random variables, each with
+variance <span class="math inline">\(\sigma^2\)</span>, where <span
+class="math inline">\(n\)</span> denotes the dimension. We define the
+squared radius as <span class="math display">\[\begin{equation}
+R^2 = \|\mathbf{X}\|^2 = \sum_{i=1}^{n} X_i^2
+\end{equation}\]</span> and subsequently obtain the chi-square
+distribution <span class="math display">\[\begin{equation}
+\frac{R^2}{\sigma^2} \sim \chi_n^2,
+\end{equation}\]</span> since each independent random variable divided
+by its standard deviation is standard normal, and the sum of the squares
+of these standard normal variables follows a chi-square distribution
+with <span class="math inline">\(n\)</span> degrees of freedom.</p>
+<p>The main idea is to maintain a constant probability of a sample lying
+within the unit ball as dimension increases. This can be described using
+a CDF: <span class="math display">\[\begin{equation}
+P(R \leq 1) = p,
+\end{equation}\]</span> where <span class="math inline">\(p\)</span>
+denotes the desired fraction of points to lie within the unit ball.
+Substituting the chi-square distribution gives <span
+class="math display">\[\begin{equation}
+p = F_{\chi_n^2}\left(\frac{1}{\sigma^2}\right),
+\end{equation}\]</span> and taking the inverse CDF yields <span
+class="math display">\[\begin{equation}
+\sigma^2(n) =
+\frac{1}{F_{\chi_n^2}^{-1}(p)}.
+\end{equation}\]</span> We can then adjust the variance as dimension
+increases to maintain the same fraction of samples inside the unit ball.
+Asymptotically, this relationship can be approximated by <span
+class="math display">\[\begin{equation}
+\sigma^2(n) \propto \frac{1}{n}.
+\end{equation}\]</span> An interesting observation is that we can
+describe the median radius this way as well. If we redefine our CDF to
+<span class="math display">\[
+P(R \leq r_{\mathrm{med}}) = 0.5
+\]</span> we can then derive <span
+class="math display">\[\begin{equation}
+    r_{\mathrm{med}} =
+\sigma\sqrt{F_{\chi_n^2}^{-1}(0.5)}
+\end{equation}\]</span></p>
+<p>This idea is specific to isotropic Gaussian distributions and
+hyperspheres, and does not necessarily extend directly to arbitrary
+shapes and distributions. The underlying approach can be generalized by
+adjusting tunable distribution parameters to maintain a prescribed
+probability of sampling within a given region. However, determining
+these parameters generally requires numerical evaluation rather than a
+closed-form analytical solution.</p>
+<h2 id="sampling-a-unit-hypersphere-with-a-cauchy-distribution">Sampling
+a Unit Hypersphere with a Cauchy Distribution</h2>
+<p>As an interesting idea, let’s sample from an <span
+class="math inline">\(n\)</span>-dimensional Cauchy distribution with
+independent, standard Cauchy components. Its probability density
+function is <span class="math display">\[\begin{equation}
+    f(\mathbf{x})
+    =\prod_{i=1}^{n}\frac{1}{\pi(1+x_i^2)}.
+\end{equation}\]</span> The corresponding importance-sampling Monte
+Carlo estimate of the volume is <span
+class="math display">\[\begin{equation}
+    \widehat{V}_{\text{Cauchy}}
+    =\frac{1}{N}\sum_{j=1}^{N}
+    \mathbf{I}_A(\mathbf{x}_j)
+    \prod_{i=1}^{n}\pi(1+x_{ji}^2),
+\end{equation}\]</span> where each <span
+class="math inline">\(\mathbf{x}_j\)</span> is sampled from the Cauchy
+distribution. The Cauchy distribution has heavy tails, so samples with
+large coordinate values can receive very large importance weights. One
+could also say the heavy tails allocate substantial probability mass
+outside of the integration domain, leaving relatively few samples to
+contribute to the volume estimate. In particular, for large <span
+class="math inline">\(\lvert x\rvert\)</span>, its one-dimensional
+density behaves approximately as <span
+class="math display">\[\begin{equation}
+    f(x)\sim \frac{1}{\pi x^2}.
+\end{equation}\]</span> This behavior can make the volume estimate
+highly sensitive to a small number of samples.</p>
+<p>We can also see the effect of the heavy tails by considering the
+distance from the origin, <span class="math display">\[\begin{equation}
+    r=\sqrt{\sum_{i=1}^{n}X_i^2}.
+\end{equation}\]</span> Since <span class="math inline">\(r\geq \lvert
+X_1\rvert\)</span> and a Cauchy random variable does not have a finite
+first absolute moment, the expected radius is infinite: <span
+class="math display">\[\begin{equation}
+    \mathbb{E}[r]=\infty.
+\end{equation}\]</span></p>
+<p>Figure <a href="#fig:cauchy_sphere_radius" data-reference-type="ref"
+data-reference="fig:cauchy_sphere_radius">6</a> compares the mean and
+median radius obtained from Cauchy samples. The mean and median have
+severe error between each other due to the increased outlier likelihood
+of the Cauchy distribution. Furthermore, the median radius increases as
+the dimension increases. It turns out that this increase is always
+slightly larger than the analytical mean. This can be understood from
+<span class="math display">\[\begin{equation}
+    r_{n+1}=\sqrt{r_n^2+X_{n+1}^2}\geq r_n.
+\end{equation}\]</span> The cumulative distribution function of the
+maximum coordinate magnitude is <span
+class="math display">\[\begin{equation}
+    P\left(\max_i |X_i|\leq a\right)
+    =\left(\frac{2}{\pi}\tan^{-1}(a)\right)^n.
+\end{equation}\]</span> This expression shows that extreme coordinate
+values become increasingly likely as the dimension grows. Figure <a
+href="#fig:cauchy_sphere_in_out" data-reference-type="ref"
+data-reference="fig:cauchy_sphere_in_out">5</a> compares the number of
+points inside and outside the hypersphere and illustrates the effect of
+quickly increasing the number of points outside the sphere with
+increasing dimension.</p>
+<figure id="fig:cauchy_sampling_results" data-latex-placement="h!">
+<figure id="fig:cauchy_sphere_in_out">
+<img src="Figures/cauchy_sphere_in_out.png" />
+<figcaption>Cauchy sampled spherical points inside/outside
+hypersphere.</figcaption>
+</figure>
+<figure id="fig:cauchy_sphere_radius">
+<img src="Figures/cauchy_sphere_radius.png" />
+<figcaption>Cauchy sampled spherical radius.</figcaption>
+</figure>
+<figure id="fig:cauchy_sphere_volume">
+<img src="Figures/cauchy_sphere_volume.png" />
+<figcaption>Cauchy sampled spherical volume (single
+realization).</figcaption>
+</figure>
+<figure id="fig:cauchy_rel_vol_err">
+<img src="Figures/cauchy_rel_vol_err.png" />
+<figcaption>Cauchy sampled spherical volume relative error (single
+realization).</figcaption>
+</figure>
+<figcaption>Cauchy sampling results for hypersphere volume
+estimation.</figcaption>
+</figure>
+<h1
+id="sampling-the-n-dimensional-hyperellipsoid-with-a-uniform-distribution">Sampling
+the n-Dimensional Hyperellipsoid with a Uniform Distribution</h1>
+<p>Sampling from a hyperellipsoid follows a similar pattern. The main
+difference is that the geometry of the region and the corresponding
+sampling box must be adjusted. Consider the hyperellipsoid <span
+class="math display">\[\begin{equation}
+    A=
+    \left\{
+        \mathbf{x}\in\mathbb{R}^n:
+        \sum_{i=1}^{n}\frac{x_i^2}{a_i^2}\leq 1
+    \right\},
+\end{equation}\]</span> where <span class="math inline">\(a_i\)</span>
+is the semi-axis length in the <span class="math inline">\(i\)</span>-th
+coordinate direction. This semi-axis length is a randomly chosen integer
+value between 1 and 3 that is fixed as new dimensions are introduced. We
+can sample uniformly from the surrounding box, <span
+class="math display">\[\begin{equation}
+    -a_i\leq x_i\leq a_i,
+    \qquad i=1,\ldots,n.
+\end{equation}\]</span> To derive the probability density function that
+we are planning to use, let’s say we have a uniform distribution with
+unknown constant <span class="math inline">\(c\)</span> as follows.
+<span class="math display">\[\begin{equation}
+    f_{\mathbf{X}}(\mathbf{x})=
+    \begin{cases}
+        c, &amp; \mathbf{x}\in\mathbf{B},\\[1em]
+        0, &amp; \text{otherwise}.
+    \end{cases}
+\end{equation}\]</span> where <span
+class="math inline">\(\mathbf{B}\)</span> is our bounding
+hyper-rectangle, defined by the semi-axis lengths <span
+class="math inline">\(a_i\)</span>. A fundamental property of PDFs is
+that they must integrate to 1. Therefore, if we integrate over our
+boundary of interest, we get <span
+class="math display">\[\begin{equation}
+    \int_{-a_1}^{a_1}\cdots
+    \int_{-a_n}^{a_n}
+    f_{\mathbf{X}}(\mathbf{x})\,
+    dx_n\cdots dx_1 = 1.
+\end{equation}\]</span> After pulling out the constant and integrating,
+we find that the probability density function for this uniform
+distribution is <span class="math display">\[\begin{equation}
+    f_{\mathbf{X}}(\mathbf{x})=
+    \begin{cases}
+        \displaystyle\frac{1}{\prod_{i=1}^{n}2a_i},
+        &amp; -a_i\leq x_i\leq a_i
+        \quad \text{for all }i,\\[1em]
+        0, &amp; \text{otherwise}.
+    \end{cases}
+\end{equation}\]</span> The volume of the surrounding box is therefore
+<span class="math display">\[\begin{equation}
+    V_{\text{box}}=\prod_{i=1}^{n}2a_i.
+\end{equation}\]</span> Define the indicator function for membership in
+the hyperellipsoid as <span class="math display">\[\begin{equation}
+    I(\mathbf{x}_j)=
+    \begin{cases}
+        1, &amp; \mathbf{x}_j\in A,\\
+        0, &amp; \text{otherwise}.
+    \end{cases}
+\end{equation}\]</span> The Monte Carlo volume estimate can then be
+estimated with <span class="math display">\[\begin{equation}
+    \widehat{V}_{\text{ellipsoid}}
+    =
+    \left(2^n\prod_{i=1}^{n}a_i\right)
+    \frac{1}{N}\sum_{j=1}^{N}I(\mathbf{x}_j).
+\end{equation}\]</span></p>
+<figure id="fig:ellipse_3d">
+<div class="minipage">
+<img src="Figures/ellipse_volume.png" />
+</div>
+<div class="minipage">
+<img src="Figures/ellipse_3d.png" />
+</div>
+<figcaption>3-Dimensional case after indicator function</figcaption>
+</figure>
+<p>At higher dimensions, this estimate also begins to break down because
+the probability of drawing a sample inside the hyperellipsoid becomes
+very small. This is expected, since a hyperellipsoid is an affine
+transformation of a hypersphere, with its principal semi-axis lengths
+determined by the singular values of the transformation and its volume
+scaled by the absolute value of the transformation’s determinant. Most
+samples fall outside the region, making the estimate increasingly
+inefficient. This observation yields interesting properties in goodness
+of fit testing, which will be discussed later.</p>
+<h2
+id="sampling-a-hyperellipsoid-with-markov-chain-monte-carlo">Sampling a
+Hyperellipsoid with Markov Chain Monte Carlo</h2>
+<p>At this point, we have investigated and shown the “curse of higher
+dimensions". However, employing Markov Chain Monte Carlo (MCMC) may be
+an effective method for better empirical estimation in higher
+dimensions. This method is useful for higher accuracy sampling without
+knowing a normalizing factor of the target pdf. That is, we only need to
+work with a prior and a likelihood function. For a detailed blog post
+and explanation about MCMC and the Metropolis-Hastings algorithm, see
+Tom Begley’s “Implementing MCMC: The Metropolis Algorithm"<span
+class="citation" data-cites="begley2021metropolis">(Begley 2021)</span>.
+We will employ a hit-and-run MCMC implementation to see if we can
+estimate higher dimensional volume better <span class="citation"
+data-cites="tervonen2013hitandrun">(Tervonen et al. 2013)</span>.</p>
+<p>We have already outlined the ellipsoid equations being used above.
+The difference this time is that we will introduce a variable, <span
+class="math inline">\(c\)</span>, to sample from a smaller ellipsoid to
+act as our normalizing constant. This value, <span
+class="math inline">\(c\)</span>, is selected to achieve a desired
+occupancy probability within the reference region. In our case, we
+choose a target occupancy of 30%, which can be maintained across
+dimensions by selecting <span
+class="math inline">\(c=p_{\text{target}}^{2/n}\)</span>. This
+relationship follows from the fact that the volume of the smaller
+ellipsoid scales as <span class="math inline">\(c^{n/2}\)</span>
+relative to the original ellipsoid. We can therefore redefine the
+reference region as</p>
+<p><span class="math display">\[\begin{equation}
+    \mathcal{E}_c =
+    \left\{
+        \mathbf{x} :
+        \sum_{i=1}^{n}\frac{x_i^2}{a_i^2} \leq c
+    \right\},
+    \qquad 0 &lt; c &lt; 1.
+\end{equation}\]</span> The semiaxes of the inner ellipsoid are <span
+class="math inline">\(\sqrt{c}\,a_i\)</span>. Therefore, its volume is
+<span class="math display">\[\begin{equation}
+    V_c =
+    \frac{\pi^{n/2}}{\Gamma(n/2+1)}
+    c^{n/2}
+    \prod_{i=1}^{n}a_i.
+\end{equation}\]</span> If <span
+class="math inline">\(\mathbf{X}\)</span> is uniformly distributed over
+the outer ellipsoid <span class="math inline">\(\mathcal{E}\)</span>,
+then the probability of a sample falling inside the inner ellipsoid is
+<span class="math display">\[\begin{equation}
+    p = P(\mathbf{X}\in\mathcal{E}_c)
+    = \frac{V_c}{V_{\mathcal{E}}}.
+\end{equation}\]</span> Thus, the volume of the outer ellipsoid can be
+estimated as <span class="math display">\[\begin{equation}
+    \boxed{
+        \hat{V}_{\mathrm{MCMC}} =
+        \frac{V_c}{
+            \displaystyle
+            \frac{1}{N}
+            \sum_{j=1}^{N}
+            \mathbf{1}_{\mathcal{E}_c}(\mathbf{X}_j)
+        }
+    }
+\end{equation}\]</span></p>
+<p>This is where hit-and-run comes in. The idea is to generate a line
+within this chosen ellipsoid and sample along this line. This helps act
+like a “warm start", and sharp corners do not cause trouble where
+computational cost can start increasing quickly. Of course, this implies
+that you have a good idea of the boundary in the first place. Once we
+have this boundary, we will pick some arbitrary direction for the line
+and find the two points where this line intersects with the ellipsoid.
+To find the intersection, substitute the line <span
+class="math inline">\(\mathbf{x}+\lambda\mathbf{d}\)</span> into the
+ellipsoid equation. The parameter <span
+class="math inline">\(\lambda\)</span> is then sampled uniformly from
+the interval bounded by the two intersection points: <span
+class="math display">\[\begin{equation}
+    \sum_{i=1}^{n}
+    \frac{(x_i+\lambda d_i)^2}{a_i^2}=1.
+\end{equation}\]</span> Expanding and collecting terms gives the
+quadratic equation <span class="math display">\[\begin{equation}
+    A\lambda^2+B\lambda+C=0,
+\end{equation}\]</span> where <span class="math display">\[\begin{align}
+    A &amp;= \sum_{i=1}^{n}\frac{d_i^2}{a_i^2},\\
+    B &amp;= 2\sum_{i=1}^{n}\frac{x_i d_i}{a_i^2},\\
+    C &amp;= \sum_{i=1}^{n}\frac{x_i^2}{a_i^2}-1.
+\end{align}\]</span></p>
+<p>Et voila! As long as we can properly scale the original/target shape
+and tune the MCMC to stay less correlated, we can estimate parameters of
+the shape quite well. One caveat worth mentioning is that these two
+implementations <span class="math inline">\(\bold{use}\)</span> the same
+number of samples (100,000); however, a well tuned HAR MCMC requires
+burn-in and lag to work effectively, so it is throwing out many of the
+samples and will inherently take longer. For our scenario, a burn-in of
+5000 and lag of 10 was chosen. The axes of the hyperellipsoid are
+randomly chosen between 1 and 3 for every dimension added.</p>
+<figure id="fig:ellipse_mcmc_control" data-latex-placement="h!">
+<img src="Figures/ellipse_mcmc_control.png" style="width:60.0%" />
+<figcaption>Uniform sampling for ellipsoid traditional Monte
+Carlo</figcaption>
+</figure>
+<figure id="fig:ellipse_mcmc_har" data-latex-placement="h!">
+<img src="Figures/ellipse_mcmc_har.png" style="width:60.0%" />
+<figcaption>Uniform sampling for ellipsoid HAR Monte Carlo</figcaption>
+</figure>
+<h1
+id="sampling-the-n-dimensional-hypertorus-with-a-gaussian-distribution">Sampling
+the n-Dimensional Hypertorus with a Gaussian Distribution</h1>
+<p>To bring everything together, we can look at these sampling trends
+for the n-dimensional torus (or hypertorus). Topologically, the
+n-dimensional torus is generalized as the product of n circles <span
+class="citation" data-cites="wikipedia_torus">(Wikipedia contributors
+n.d.c)</span>. The two dimensional torus is the ring torus, colloquially
+known as a doughnut. The one dimensional torus is the circle. In this
+blog post, we have looked at statistically estimating the volume of
+shapes, and the hypertorus is no different. That being said, we note the
+difference between the topological dimension and the ambient dimension
+of the torus. The two dimensional torus is the ring torus, which is
+fully described in <span class="math inline">\(\mathbb{R}^2\)</span>,
+but physically exists as a surface embedded in <span
+class="math inline">\(\mathbb{R}^3\)</span>. <span>Since we are
+interested in sampling the volume enclosed by the surface of the
+hypertorus, one should interpret the dimension in the figures as the
+intuitive ambient dimension. </span></p>
+<p>Lets consider the analytical form of the hypertorus volume which is
+the volume of the <em>solid</em> torus. The solid torus is very similar
+to the topological torus, and is the product of a circle with the disk
+of dimension <span class="math inline">\(n-1\)</span>, like <span
+class="math inline">\(T = S^1_{r_1} \times D^{(n-1)}_{r_2}\)</span>.
+This produces the surface topology equivalent to a torus and its
+bounding volume. The volume of a solid hypertorus is found from Pappus’s
+Centroid Theorem <span class="citation"
+data-cites="wikipedia_pappus">(Wikipedia contributors n.d.b)</span> as
+the product of the circumference of a circle with radius <span
+class="math inline">\(r_1\)</span> and the volume of the <span
+class="math inline">\(n-1\)</span> dimensional ball. <span
+class="math display">\[\begin{equation}
+    V_d = 2\pi{}r_1 \cdot \frac{\pi^{(n-1)/2}}{\Gamma( \frac{n-1}{2} + 1
+) } r_2^{n-1}
+\end{equation}\]</span></p>
+<p>The surface area or surface boundary measure of the n-dimensional
+hypertorus is the product of the circumferences of n circles <span
+class="math display">\[\begin{equation}
+    S_n = (2\pi)^n \prod_{i=1}^{n} r_i
+\end{equation}\]</span></p>
+<p>Below is the same scaling study with the Gaussian distribution.
+Immediately noticeable in Figure <a href="#fig:torus_volumedim"
+data-reference-type="ref"
+data-reference="fig:torus_volumedim">[fig:torus_volumedim]</a> is the
+order of magnitude elevation in volume of the hypertorus as compared to
+the hypersphere. This may seem to help us by allowing for more
+probability mass from our Gaussian distribution to fall inside the
+hypertorus. However, the hypertorus presents another challenge: how its
+volume is distributed in <span
+class="math inline">\(\mathbb{R}^n\)</span>. In <span
+class="math inline">\(\mathbb{R}^3\)</span>, it’s easy to visualize that
+the bounding volume of the torus may not contain the origin. Thus,
+zero-mean distributions will have their highest probability density
+where there is no torus volume. This is reflected in Figure <a
+href="#fig:torus_volume" data-reference-type="ref"
+data-reference="fig:torus_volume">13</a> as we see the lower initial
+fraction of points inside the torus. We can finally see the poor scaling
+of the Monte-Carlo volume estimation for the torus.</p>
+<figure id="fig:torus_volume" data-latex-placement="h!">
+<img src="Figures/Torus_Gaussian_Volume_Scaling.png"
+style="width:75.0%" />
+<figcaption>Volume and boundary measure of the n-dimensional
+hypertorus.</figcaption>
+</figure>
+<figure id="fig:torus_uniform" data-latex-placement="h!">
+<div class="minipage">
+<img src="Figures/Torus_Gaussian_VolumevDim.png" />
+</div>
+<div class="minipage">
+<img src="Figures/Torus_Uniform_VolumevDim.png" />
+</div>
+<figcaption>Hypertorus volume estimation with Uniform distribution
+Monte-Carlo sampling.</figcaption>
+</figure>
+<figure id="fig:torus_relerror" data-latex-placement="h!">
+<img src="Figures/Torus_RelError.png" style="width:75.0%" />
+<figcaption>Relative error of n-dimensional hypertorus volume estimate
+with both the Uniform and the Gaussian distributions.</figcaption>
+</figure>
+<p>Comparison of Figures <a href="#fig:torus_volumedim"
+data-reference-type="ref"
+data-reference="fig:torus_volumedim">[fig:torus_volumedim]</a> and <a
+href="#fig:torus_uniform" data-reference-type="ref"
+data-reference="fig:torus_uniform">14</a> shows how the geometry of the
+torus provides a nuance of difficulty in our estimation. Both the
+Uniform and Gaussian distributions perform decently up to a dimension of
+roughly seven, and at dimension 8 the Uniform distribution becomes
+greatly inaccurate. At dimensions 10 and above, there are basically zero
+points of the Uniform distribution which lie inside the volume. The
+Gaussian however maintains a stable amount of error at dimension 10 and
+above. We can see the boundary measure of the hypertorus is linear on a
+log-linear plot, which is reflective of the exponential nature of its
+analytical form.</p>
+<h1 id="discussion">Discussion</h1>
+<p>In the previous sections, we found some interesting results
+pertaining to sampling in higher dimensions. However, intuitive
+questions may be, “Why do we care?" and “How can this be made more
+intuitive?" First, let’s investigate a common area of study that employs
+goodness of fit tests in high dimensions: machine learning. Fienberg
+section 6.1<span class="citation" data-cites="fienberg1979chi">(Fienberg
+1979)</span> touches on this as well as Arias-Castro et al., Journal of
+Nonparametric Statistics <span class="citation"
+data-cites="ariascastro2018curse">(Arias-Castro et al. 2018)</span>. As
+a brief overview of the idea, we can define the Pearson Chi-squared test
+as <span class="math display">\[\begin{equation}
+\chi^2 = \sum_{j=1}^{k}
+\frac{(Y_j-N\pi_j)^2}{N\pi_j},
+\end{equation}\]</span> where <span
+class="math display">\[\begin{equation}
+Y_j = \sum_{i=1}^{N}\mathbf{I}(X_i \in B_j),
+\end{equation}\]</span> and <span class="math inline">\(Y_j\)</span>
+represents the observed number of samples in bin <span
+class="math inline">\(j\)</span>, while <span
+class="math inline">\(N\pi_j\)</span> represents the expected number of
+samples in that bin. When the probability that some event falls within a
+specified bin, <span class="math inline">\(j\)</span>, is small, <span
+class="math inline">\(N\pi_j\)</span> becomes small and can negatively
+affect the accuracy of the asymptotic Chi-squared approximation. <span
+class="citation" data-cites="kim2020multinomial">(Kim 2020)</span>. In
+other words, discrepancies can be spread across multiple bins making
+detection difficult with finite samples. The term frequently used in
+this field to describe this phenomena is the “power" of the test. This
+is just one example of how these visual demonstrations can be applied to
+real estimation problems.</p>
+<p>For further motivation, recall the axis-scaled ellipsoids redefined
+below <span class="math display">\[\begin{equation}
+(\mathbf{x} - \boldsymbol{\mu})^T \mathbf{P}^{-1} (\mathbf{x} -
+\boldsymbol{\mu}) \le \gamma^2
+\end{equation}\]</span> where <span
+class="math inline">\(\gamma\)</span> must be carefully selected to
+enclose the probability mass for n-sigma. Naively, one could infer that
+we are looking to stay within an ellipsoid so the bound should be
+determined by the size of the ellipsoid. However, we now know that
+higher dimensions will break assumptions like these when it comes to
+probability mass, and we must choose differently. In particular, <span
+class="math inline">\(\gamma^2\)</span> is set to be the inverse
+cumulative distribution function of the chi-square distribution
+evaluated at the desired probability.</p>
+<p>Another area to see the applications of statistically estimating the
+volume of shapes can be seen in numerical integration methods. Monte
+Carlo methods for numerical integration rely on estimating the area of a
+boundary by imposing a bounding region around the region of interest and
+estimating the area by comparing the number of sampled points which lie
+inside and outside the region of interest <span class="citation"
+data-cites="mit_mc_integrate zhang_num_int">(Patero and Yano 2014; Zhang
+2020)</span>. A common example is to estimate the value of <span
+class="math inline">\(\pi\)</span> by estimating the area of the unit
+disk. Fundamentally, this is exactly what we have considered in our blog
+post: statistical estimates of volume and area. We can easily use this
+<span class="math inline">\(\pi\)</span> estimate example to see how
+distribution type would affect one estimate, and we can see how choosing
+to estimate <span class="math inline">\(\pi\)</span> from the volume of
+the unit sphere rather than the area of the unit circle would also
+affect the estimate. For more information on Monte Carlo integration for
+numerical integration of functions, the authors direct the readers to
+<span class="citation" data-cites="wikipedia_mcint">(Wikipedia
+contributors n.d.a)</span>, <span class="citation"
+data-cites="zhang_num_int">(Zhang 2020)</span> and <span
+class="citation" data-cites="mit_mc_integrate">(Patero and Yano
+2014)</span>.</p>
+<h1 id="conclusions">Conclusions</h1>
+<p>This post shows that our ability to sample distributions on various
+shapes scales with increasing dimension of said shape and distribution.
+For the sphere, ellipsoid, and torus we saw how increasing the dimension
+of the shape made our statistical estimates of the shapes volume worse
+because more of the distribution fell outside the volume of the sphere,
+preventing us from effectively sampling. We can mitigate this or make it
+worse by changing the statistical distribution we use; the Cauchy
+distribution estimates deteriorated quicker than the Gaussian
+distribution, whilst the HAR MCMC Uniform sampling performed the best
+overall. We saw how the hypertorus had different volume and boundary
+measure scaling and how the Gaussian distribution maintained its
+estimate qualities across higher dimension better than the Uniform
+distribution. From these examples, we can develop some loose intuition
+for how different distributions will be better suited for
+higher-dimensional estimation problems.</p>
+<h1 id="ai-disclosure-statement">AI Disclosure Statement</h1>
+<p>The authors would like to disclose the usage of both Google Gemini
+and OpenAI ChatGPT in the writing of this blog post for assistance in
+code generation, figure styling, and LaTeX typesetting.</p>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-3b1b" class="csl-entry" role="listitem">
+3Blue1Brown. 2026. <em>The Most Beautiful Formula Not Enough People
+Understand</em>. <a
+href="https://www.youtube.com/watch?v=fsLh-NYhOoU">https://www.youtube.com/watch?v=fsLh-NYhOoU</a>.
+</div>
+<div id="ref-ariascastro2018curse" class="csl-entry" role="listitem">
+Arias-Castro, Ery, Bruno Pelletier, and Venkatesh Saligrama. 2018.
+<span>“Remember the Curse of Dimensionality: The Case of Goodness-of-Fit
+Testing in Arbitrary Dimension.”</span> <em>Journal of Nonparametric
+Statistics</em> 30 (2): 448–71. <a
+href="https://doi.org/10.1080/10485252.2018.1435875">https://doi.org/10.1080/10485252.2018.1435875</a>.
+</div>
+<div id="ref-begley2021metropolis" class="csl-entry" role="listitem">
+Begley, Tom. 2021. <em>Implementing MCMC: The Metropolis Algorithm</em>.
+<a href="https://www.tcbegley.com/blog/posts/mcmc-part-1"
+class="uri">Https://www.tcbegley.com/blog/posts/mcmc-part-1</a>.
+</div>
+<div id="ref-cornellhighd" class="csl-entry" role="listitem">
+CS, Cornell. 2010. <em>High Dimensional Data</em>. Cornell University.
+<a
+href="https://www.cs.cornell.edu/courses/cs4850/2010sp/Course%20Notes/2%20High%20Dimensional%20Data-Jan-2010.pdf">https://www.cs.cornell.edu/courses/cs4850/2010sp/Course%20Notes/2%20High%20Dimensional%20Data-Jan-2010.pdf</a>.
+</div>
+<div id="ref-fienberg1979chi" class="csl-entry" role="listitem">
+Fienberg, Stephen E. 1979. <span>“The Use of Chi-Squared Statistics for
+Categorical Data Problems.”</span> <em>Journal of the Royal Statistical
+Society: Series B (Methodological)</em> 41 (1): 54–64. <a
+href="https://doi.org/10.1111/j.2517-6161.1979.tb01057.x">https://doi.org/10.1111/j.2517-6161.1979.tb01057.x</a>.
+</div>
+<div id="ref-jankova2020goodness" class="csl-entry" role="listitem">
+Janková, Jana, Rajen D. Shah, Peter Bühlmann, and Richard J. Samworth.
+2020. <span>“Goodness-of-Fit Testing in High-Dimensional Generalized
+Linear Models.”</span> <em>Journal of the Royal Statistical Society:
+Series B (Statistical Methodology)</em> 82 (3): 773–95. <a
+href="https://doi.org/10.1111/rssb.12371">https://doi.org/10.1111/rssb.12371</a>.
+</div>
+<div id="ref-kim2020multinomial" class="csl-entry" role="listitem">
+Kim, Ilmun. 2020. <span>“Multinomial Goodness-of-Fit Based on
+u-Statistics: High-Dimensional Asymptotic and Minimax
+Optimality.”</span> <em>Journal of Statistical Planning and
+Inference</em> 205: 74–91. <a
+href="https://doi.org/10.1016/j.jspi.2019.06.005">https://doi.org/10.1016/j.jspi.2019.06.005</a>.
+</div>
+<div id="ref-mit_mc_integrate" class="csl-entry" role="listitem">
+Patero, AT, and M. Yano. 2014. <em>Monte Carlo Integration ... In a
+Nutshel</em>. <a
+href="https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/30d8b5da0c8e6ad44987b3563bc32dab_MIT2_086F14_Monte_Carlo.pdf"
+class="uri">Https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/30d8b5da0c8e6ad44987b3563bc32dab_MIT2_086F14_Monte_Carlo.pdf</a>.
+</div>
+<div id="ref-psu_stat414_lesson20" class="csl-entry" role="listitem">
+Pennsylvania State University, Department of Statistics. n.d. <em>STAT
+414: Introduction to Probability Theory, Lesson 20</em>. <a
+href="https://online.stat.psu.edu/stat414/Lesson20"
+class="uri">Https://online.stat.psu.edu/stat414/Lesson20</a>.
+</div>
+<div id="ref-tervonen2013hitandrun" class="csl-entry" role="listitem">
+Tervonen, Tommi, Gert van Valkenhoef, Nalan Baştürk, and Douwe Postmus.
+2013. <span>“Hit-and-Run Enables Efficient Weight Generation for
+Simulation-Based Multiple Criteria Decision Analysis.”</span>
+<em>European Journal of Operational Research</em> 224 (3): 552–59. <a
+href="https://doi.org/10.1016/j.ejor.2012.08.026">https://doi.org/10.1016/j.ejor.2012.08.026</a>.
+</div>
+<div id="ref-wikipedia_mcint" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d.a. <em>Monte Carlo Integration</em>. <a
+href="https://en.wikipedia.org/wiki/Monte_Carlo_integration"
+class="uri">Https://en.wikipedia.org/wiki/Monte_Carlo_integration</a>.
+</div>
+<div id="ref-wikipedia_pappus" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d.b. <em>Pappus’s Centroid Theorem</em>. <a
+href="https://en.wikipedia.org/wiki/Pappus%27s_centroid_theorem"
+class="uri">Https://en.wikipedia.org/wiki/Pappus%27s_centroid_theorem</a>.
+</div>
+<div id="ref-wikipedia_torus" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d.c. <em>Torus</em>. <a
+href="https://en.wikipedia.org/wiki/Torus"
+class="uri">Https://en.wikipedia.org/wiki/Torus</a>.
+</div>
+<div id="ref-zhang_num_int" class="csl-entry" role="listitem">
+Zhang, Cheng. 2020. <em>Statistical Models &amp; Computing Methods
+Lecture 3: Numerical Integration</em>. <a
+href="https://zcrabbit.github.io/static/slides/smcm_fall20/lec03.pdf"
+class="uri">Https://zcrabbit.github.io/static/slides/smcm_fall20/lec03.pdf</a>.
+</div>
+</div>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Aerospace Engineering, Utah State University<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Aerospace Engineering, Utah State University<a
+href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</body>
+</html>
