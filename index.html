@@ -568,6 +568,43 @@
       letter-spacing: 0.05em;
     }
 
+      .research-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding: 12px 20px;
+    
+      background: #b6f36b;
+      color: #080d18 !important;
+    
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none !important;
+    
+      border-radius: 6px;
+      border: 1px solid #b6f36b;
+    
+      transition: all 0.25s ease;
+    }
+    
+    .research-button span {
+      font-size: 1.1rem;
+      transition: transform 0.25s ease;
+    }
+    
+    .research-button:hover {
+      background: transparent;
+      color: #b6f36b !important;
+      transform: translateY(-2px);
+    }
+    
+    .research-button:hover span {
+      transform: translate(3px, -3px);
+    }
+
     /* FIGURES ACCORDION */
     .figures-block {
       margin-top: 1rem;
@@ -954,17 +991,17 @@
           </div>
 
           
-          <!-- RESEARCH: HIGH-DIMENSIONAL STATISTICAL SAMPLING -->
+          <!-- Blog Post: HIGH-DIMENSIONAL STATISTICAL SAMPLING -->
           <div class="project-card">
             <div>
-              <div class="project-num">Research Article</div>
+              <div class="project-num">Blog Post</div>
           
               <h3 class="project-title">
                 Ruminations on Statistical Sampling of Higher-Dimensional Shapes
               </h3>
           
               <p class="project-desc">
-                A research study investigating statistical sampling and Monte Carlo
+                An informal study investigating statistical sampling and Monte Carlo
                 integration in higher-dimensional spaces, including hyperspheres,
                 hyperellipsoids, and hypertori.
               </p>
@@ -980,8 +1017,9 @@
                 <span class="project-tag">Numerical Integration</span>
               </div>
           
-              <a href="sampling-research.html" class="project-link">
-                READ RESEARCH ARTICLE →
+              <a href="sampling-research.html" class="research-button">
+                Read Blog Post
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
